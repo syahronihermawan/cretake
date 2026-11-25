@@ -6,7 +6,8 @@ import { colorScheme, useColorScheme } from "nativewind";
 import { useEffect, useState } from "react";
 
 import { darkNavigationTheme, lightNavigationTheme } from "@/lib/navigation-theme";
-import { cancelReminder, scheduleDailyReminder, setupNotificationHandler } from "@/lib/notifications";
+import { cancelReminder, scheduleReminders, setupNotificationHandler } from "@/lib/notifications";
+import { useIntakeStore } from "@/stores/intake-store";
 import { useSettingsStore } from "@/stores/settings-store";
 
 export default function RootLayout() {
@@ -14,6 +15,7 @@ export default function RootLayout() {
   const theme = useSettingsStore((state) => state.theme);
   const reminderEnabled = useSettingsStore((state) => state.reminderEnabled);
   const reminderTime = useSettingsStore((state) => state.reminderTime);
+  const takenToday = useIntakeStore((state) => state.isTakenToday());
   const { colorScheme: resolvedColorScheme } = useColorScheme();
 
   useEffect(() => {
@@ -30,11 +32,11 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (reminderEnabled) {
-      scheduleDailyReminder(reminderTime);
+      scheduleReminders(reminderTime, takenToday);
     } else {
       cancelReminder();
     }
-  }, [reminderEnabled, reminderTime]);
+  }, [reminderEnabled, reminderTime, takenToday]);
 
   if (!hasHydrated) return null;
 
