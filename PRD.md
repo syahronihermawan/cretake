@@ -1,4 +1,4 @@
-# PRD — Creatine Intake Tracker
+# PRD — Cretake (Creatine Intake Tracker)
 
 ## 1. Problem & Goal
 
@@ -15,7 +15,7 @@ Diri sendiri / siapa pun yang rutin minum creatine dan butuh pengingat + motivas
 
 | Fitur | Detail |
 |---|---|
-| Tandai minum hari ini | 1 tap, maksimal 1 centang per hari (walau minum >1x fisik, tetap 1 centang) |
+| Tandai minum hari ini | 1 tap, maksimal 1 centang per hari (walau minum >1x fisik, tetap 1 centang) — *direvisi di v0.2.0, lihat bagian 4* |
 | Dosis per minum | Default 5g, bisa diganti di Settings. Dicatat saat tandai minum |
 | Streak | Hitung hari berturut-turut yang tercentang. Lupa 1 hari → streak reset ke 0 |
 | Riwayat | List tanggal yang sudah tercentang (urut terbaru dulu), tanpa kalender visual |
@@ -23,49 +23,68 @@ Diri sendiri / siapa pun yang rutin minum creatine dan butuh pengingat + motivas
 | Theme | Dark/light, ikut system + manual override |
 | Storage | Semua data lokal (AsyncStorage/SQLite) — tanpa akun, tanpa backend |
 
-## 4. Out of scope (MVP) — ditunda ke v2+
+## 4. v0.2.0 — tambahan setelah MVP
+
+| Fitur | Detail |
+|---|---|
+| Multi-dose per hari | Aturan "1 centang per hari" dicabut: tiap tap mencatat 1 dosis (berguna saat loading phase, mis. 4×5g). Home menampilkan total gram & jumlah dosis hari ini + undo dosis terakhir. Streak tetap dihitung per hari (hari dengan ≥1 dosis) |
+| Backfill | Hari yang terlewat bisa diisi lewat week strip di Home, maksimal 2 hari ke belakang |
+| Edit & hapus | Di Riwayat: tap untuk ubah dosis, long-press untuk hapus |
+| Statistik | Tab baru: streak terpanjang, total hari & gram, heatmap kalender bulanan, grafik konsistensi mingguan. Ringkasan ringkas di Home |
+| Riwayat | Dikelompokkan per bulan dengan ringkasan hari/gram per bulan |
+| Export / Import | File JSON via share sheet; import = **replace** (bukan merge) dengan konfirmasi sebelum menimpa data |
+| Multi-language | Indonesia & English, default ikut locale device (`expo-localization`), dictionary manual |
+| Awal minggu | Bisa dipilih (Senin–Minggu), dipakai di week strip, kalender, dan statistik mingguan |
+| Branding | Nama app **Cretake**, ikon scoop neon-lime di atas hitam, splash & ikon notifikasi menyesuaikan |
+
+## 5. Out of scope — kandidat berikutnya
 
 - Sync/backup ke cloud
 - Multi-user / auth
 - Reminder custom per hari (jam berbeda tiap hari)
-- Statistik lanjutan (grafik mingguan/bulanan, total gram terkumpul, dsb.)
-- Kalender visual di riwayat
 - Push notification server-side
+- ~~Statistik lanjutan~~, ~~kalender visual di riwayat~~ — selesai di v0.2.0
 
-## 5. Core user flow
+## 6. Core user flow
 
 1. **First open**: onboarding singkat → set jam reminder (default fixed, bisa skip/pakai default) → set dosis gram per minum (opsional, bisa default) → masuk home.
-2. **Home screen**: tombol besar "Tandai minum hari ini" (disabled/berubah state kalau sudah ditandai), tampilan streak saat ini, mungkin riwayat singkat di bawah.
-3. **Tandai minum**: tap tombol → tercatat (tanggal + dosis) → streak naik 1 → tombol berubah jadi state "sudah minum".
+2. **Home screen**: streak saat ini, tombol "Tambah dosis", total hari ini (+ undo), week strip (dengan backfill), dan ringkasan statistik.
+3. **Tambah dosis**: tap tombol → tercatat (tanggal + dosis + waktu) → kalau ini dosis pertama hari itu, streak naik 1. Tap lagi menambah dosis berikutnya.
 4. **Reminder**: jika jam reminder tercapai dan hari itu belum tandai minum → notifikasi lokal muncul.
-5. **Riwayat**: screen/list terpisah menampilkan semua tanggal yang sudah tercentang, terbaru di atas.
-6. **Settings**: toggle reminder on/off, ubah jam reminder, ubah dosis default, toggle tema.
+5. **Riwayat**: semua dosis dikelompokkan per bulan, terbaru di atas; bisa diedit/dihapus.
+6. **Statistik**: streak terpanjang, total, heatmap kalender, konsistensi mingguan.
+7. **Settings**: reminder on/off + jam, dosis default, tema, bahasa, awal minggu, export/import, reset data.
 
-## 6. Data model (kasar, untuk didiskusikan lagi saat implementasi)
+## 7. Data model
 
 ```
 Intake {
-  date: string (YYYY-MM-DD)
+  date: string (YYYY-MM-DD, waktu lokal device)
   doseGrams: number
-  takenAt: timestamp
+  takenAt: timestamp (unik per dosis — dipakai sebagai id untuk edit/hapus)
 }
+// Bisa ada beberapa Intake dengan date yang sama (multi-dose)
 
-Streak (derived, bukan disimpan terpisah — dihitung dari daftar Intake)
+Streak & statistik (derived, bukan disimpan — dihitung dari daftar Intake)
 
 Settings {
   reminderEnabled: boolean
   reminderTime: string (HH:mm)
   defaultDoseGrams: number (default: 5)
   theme: "system" | "light" | "dark"
+  language: "system" | "id" | "en"
+  weekStartsOn: "monday" | ... | "sunday" (default: "monday")
+  onboardingCompleted: boolean
 }
 ```
 
-## 7. Open questions untuk nanti (bukan blocker MVP)
+## 8. Keputusan & open questions
 
-- Kalau user tandai minum lebih dari sekali per hari secara tidak sengaja (double tap) — perlu guard di level UI/state.
+- ~~Guard double tap / tandai >1x per hari~~ — diganti multi-dose + undo dosis terakhir (v0.2.0).
 - "Hari" ditentukan dari local device time (bukan UTC), tidak timezone-aware untuk MVP — disepakati.
-- Strategi sync (Supabase/Firebase/manual export) — didiskusikan saat mulai v2.
+- Import memakai strategi **replace** dengan konfirmasi; merge ditunda karena butuh aturan konflik per dosis.
+- Strategi sync cloud (Supabase/Firebase/dll.) — masih terbuka, didiskusikan saat mulai dikerjakan.
 
-## 8. Status
+## 9. Status
 
-MVP selesai (v0.1.0) — semua item di bagian 3 sudah diimplementasikan dan diuji (unit test + manual di emulator/device, termasuk local release build). Item di bagian 4 tetap jadi kandidat v2+; lihat Roadmap di [`README.md`](./README.md) untuk daftar dan statusnya saat ini.
+v0.2.0 — MVP (v0.1.0) plus semua item di bagian 4 sudah diimplementasikan dan diuji (unit test + manual di device, termasuk local release build). Sisa kandidat ada di bagian 5 dan Roadmap di [`README.md`](./README.md).
