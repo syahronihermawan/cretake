@@ -65,3 +65,7 @@ Settings {
 - Kalau user tandai minum lebih dari sekali per hari secara tidak sengaja (double tap) — perlu guard di level UI/state.
 - "Hari" ditentukan dari local device time (bukan UTC), tidak timezone-aware untuk MVP — disepakati.
 - Strategi sync (Supabase/Firebase/manual export) — didiskusikan saat mulai v2.
+
+## 8. Status
+
+MVP selesai (v0.1.0) — semua item di bagian 3 sudah diimplementasikan dan diuji (unit test + manual di emulator/device, termasuk local release build). Item di bagian 4 tetap jadi kandidat v2+; lihat Roadmap di [`README.md`](./README.md) untuk daftar dan statusnya saat ini.

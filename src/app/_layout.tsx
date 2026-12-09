@@ -5,6 +5,7 @@ import { Stack } from "expo-router";
 import { colorScheme, useColorScheme } from "nativewind";
 import { useEffect, useState } from "react";
 
+import { useTranslation } from "@/hooks/use-translation";
 import { darkNavigationTheme, lightNavigationTheme } from "@/lib/navigation-theme";
 import { cancelReminder, scheduleReminders, setupNotificationHandler } from "@/lib/notifications";
 import { useIntakeStore } from "@/stores/intake-store";
@@ -16,6 +17,7 @@ export default function RootLayout() {
   const reminderEnabled = useSettingsStore((state) => state.reminderEnabled);
   const reminderTime = useSettingsStore((state) => state.reminderTime);
   const takenToday = useIntakeStore((state) => state.isTakenToday());
+  const { language } = useTranslation();
   const { colorScheme: resolvedColorScheme } = useColorScheme();
 
   useEffect(() => {
@@ -32,11 +34,11 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (reminderEnabled) {
-      scheduleReminders(reminderTime, takenToday);
+      scheduleReminders(reminderTime, takenToday, language);
     } else {
       cancelReminder();
     }
-  }, [reminderEnabled, reminderTime, takenToday]);
+  }, [reminderEnabled, reminderTime, takenToday, language]);
 
   if (!hasHydrated) return null;
 

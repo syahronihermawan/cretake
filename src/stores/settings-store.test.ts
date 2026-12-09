@@ -12,6 +12,7 @@ describe("useSettingsStore", () => {
     expect(state.defaultDoseGrams).toBe(5);
     expect(state.theme).toBe("system");
     expect(state.language).toBe("system");
+    expect(state.weekStartsOn).toBe("monday");
     expect(state.onboardingCompleted).toBe(false);
   });
 
@@ -35,6 +36,12 @@ describe("useSettingsStore", () => {
     expect(state.language).toBe("en");
   });
 
+  it("updates weekStartsOn", () => {
+    useSettingsStore.getState().setWeekStartsOn("sunday");
+
+    expect(useSettingsStore.getState().weekStartsOn).toBe("sunday");
+  });
+
   it("completes onboarding", () => {
     expect(useSettingsStore.getState().onboardingCompleted).toBe(false);
 
@@ -49,6 +56,7 @@ describe("useSettingsStore", () => {
     useSettingsStore.getState().setDefaultDoseGrams(20);
     useSettingsStore.getState().setTheme("dark");
     useSettingsStore.getState().setLanguage("en");
+    useSettingsStore.getState().setWeekStartsOn("sunday");
     useSettingsStore.getState().completeOnboarding();
 
     useSettingsStore.getState().resetToDefaults();
@@ -59,6 +67,7 @@ describe("useSettingsStore", () => {
     expect(state.defaultDoseGrams).toBe(5);
     expect(state.theme).toBe("system");
     expect(state.language).toBe("system");
+    expect(state.weekStartsOn).toBe("monday");
     expect(state.onboardingCompleted).toBe(false);
   });
 });

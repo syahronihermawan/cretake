@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-This is a fresh Expo Router app scaffold (not yet built out into the actual "creatine intake" feature). `src/app/` currently only has `_layout.tsx` (a bare `<Stack />`) and `index.tsx` (a placeholder screen). Don't assume components, hooks, or tabs referenced in old scaffolding exist — check `src/` directly before relying on anything.
+MVP is complete (v0.1.0): onboarding, reminder scheduling, dose logging, streak tracking, history, and settings (theme, reminder, dose, export/reset) are all implemented and tested. See [`PRD.md`](./PRD.md) for scope and [`README.md`](./README.md)'s Roadmap/TODO sections for what's next. Don't assume anything beyond what's in `src/` and these docs — check directly rather than relying on this description going stale.
 
 ## Commands
 

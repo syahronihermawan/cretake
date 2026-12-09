@@ -1,5 +1,8 @@
 import * as Notifications from "expo-notifications";
 
+import { Language } from "@/lib/i18n";
+import { translations } from "@/lib/translations";
+
 const REMINDER_WINDOW_DAYS = 14;
 
 export function setupNotificationHandler() {
@@ -25,8 +28,13 @@ export async function requestNotificationPermission(): Promise<boolean> {
  * this must be re-called whenever reminderTime, reminderEnabled, or today's
  * taken status changes (see src/app/_layout.tsx).
  */
-export async function scheduleReminders(time: string, takenToday: boolean): Promise<void> {
+export async function scheduleReminders(
+  time: string,
+  takenToday: boolean,
+  language: Language = "id",
+): Promise<void> {
   const [hour, minute] = time.split(":").map(Number);
+  const text = translations[language];
 
   await Notifications.cancelAllScheduledNotificationsAsync();
 
@@ -42,8 +50,8 @@ export async function scheduleReminders(time: string, takenToday: boolean): Prom
 
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: "Waktunya minum creatine",
-        body: "Jangan lupa tandai di app setelah minum.",
+        title: text["notification.title"],
+        body: text["notification.body"],
       },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DATE,

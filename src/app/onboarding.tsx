@@ -4,10 +4,12 @@ import { useState } from "react";
 import { Alert, Pressable, Switch, Text, TextInput, View } from "react-native";
 
 import { TimePicker } from "@/components/time-picker";
+import { useTranslation } from "@/hooks/use-translation";
 import { requestNotificationPermission } from "@/lib/notifications";
 import { useSettingsStore } from "@/stores/settings-store";
 
 export default function Onboarding() {
+  const { t } = useTranslation();
   const reminderEnabled = useSettingsStore((state) => state.reminderEnabled);
   const reminderTime = useSettingsStore((state) => state.reminderTime);
   const defaultDoseGrams = useSettingsStore((state) => state.defaultDoseGrams);
@@ -22,10 +24,7 @@ export default function Onboarding() {
     if (enabled) {
       const granted = await requestNotificationPermission();
       if (!granted) {
-        Alert.alert(
-          "Izin notifikasi ditolak",
-          "Kamu bisa aktifkan reminder nanti dari Settings setelah menyalakan izin notifikasi.",
-        );
+        Alert.alert(t("settings.notifDeniedTitle"), t("onboarding.notifDeniedMessage"));
         return;
       }
     }
@@ -54,17 +53,14 @@ export default function Onboarding() {
       </View>
 
       <Text className="mt-6 text-2xl font-extrabold text-neutral-900 dark:text-white">
-        Selamat datang 👋
+        {t("onboarding.welcome")}
       </Text>
-      <Text className="mt-2 text-neutral-500 dark:text-neutral-400">
-        Yuk atur reminder dan dosis minum creatine kamu. Semua ini bisa diubah lagi nanti di
-        Settings.
-      </Text>
+      <Text className="mt-2 text-neutral-500 dark:text-neutral-400">{t("onboarding.intro")}</Text>
 
       <View className="mt-8 rounded-2xl bg-neutral-50 px-4 dark:bg-neutral-900">
         <View className="flex-row items-center justify-between py-4">
           <Text className="text-base font-medium text-neutral-900 dark:text-white">
-            Aktifkan reminder
+            {t("onboarding.enableReminder")}
           </Text>
           <Switch
             value={reminderEnabled}
@@ -78,7 +74,7 @@ export default function Onboarding() {
         {reminderEnabled && (
           <View className="border-t border-neutral-100 py-4 dark:border-neutral-800">
             <Text className="text-base font-medium text-neutral-900 dark:text-white">
-              Jam reminder
+              {t("settings.reminderTime")}
             </Text>
             <TimePicker value={reminderTime} onChange={setReminderTime} />
           </View>
@@ -87,7 +83,7 @@ export default function Onboarding() {
 
       <View className="mt-4 rounded-2xl bg-neutral-50 px-4 py-4 dark:bg-neutral-900">
         <Text className="text-base font-medium text-neutral-900 dark:text-white">
-          Dosis per minum (gram)
+          {t("settings.dosePerIntake")}
         </Text>
         <TextInput
           className="mt-2 rounded-lg border border-neutral-300 px-3 py-2 text-neutral-900 dark:border-neutral-700 dark:text-white"
@@ -102,7 +98,7 @@ export default function Onboarding() {
         onPress={handleStart}
         className="mt-10 items-center rounded-full bg-lime-400 py-4 shadow-lg"
       >
-        <Text className="text-base font-bold text-black">Mulai</Text>
+        <Text className="text-base font-bold text-black">{t("onboarding.start")}</Text>
       </Pressable>
     </View>
   );
