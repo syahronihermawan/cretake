@@ -12,6 +12,7 @@ export const translations = {
     "common.delete": "Hapus",
     "common.save": "Simpan",
 
+    "home.title": "Beranda",
     "home.streakDays": "hari berturut-turut",
     "home.addDose": "Tambah dosis",
     "home.todaySummary": "{grams}g hari ini • {count}x",
@@ -108,6 +109,7 @@ export const translations = {
     "common.delete": "Delete",
     "common.save": "Save",
 
+    "home.title": "Home",
     "home.streakDays": "day streak",
     "home.addDose": "Add dose",
     "home.todaySummary": "{grams}g today • {count}x",

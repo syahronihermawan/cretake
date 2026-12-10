@@ -27,11 +27,9 @@ streak grow. No account, no backend, no internet required.
 
 ## 📸 Screenshots
 
-<!-- Replace each placeholder with a real capture, e.g. ./docs/screenshots/home.png (portrait, ~1080×2340). -->
-
 | Home | History | Statistics | Settings |
 |:---:|:---:|:---:|:---:|
-| <img src="https://placehold.co/270x585/000000/CCF91C?text=Home" alt="Home screen" width="200" /> | <img src="https://placehold.co/270x585/000000/CCF91C?text=History" alt="History screen" width="200" /> | <img src="https://placehold.co/270x585/000000/CCF91C?text=Statistics" alt="Statistics screen" width="200" /> | <img src="https://placehold.co/270x585/000000/CCF91C?text=Settings" alt="Settings screen" width="200" /> |
+| <img src="./docs/screenshots/home.jpg" alt="Home screen" width="200" /> | <img src="./docs/screenshots/history.jpg" alt="History screen" width="200" /> | <img src="./docs/screenshots/statistics.jpg" alt="Statistics screen" width="200" /> | <img src="./docs/screenshots/settings.jpg" alt="Settings screen" width="200" /> |
 
 ## ✨ Features
 

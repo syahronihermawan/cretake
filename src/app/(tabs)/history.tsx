@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { Alert, Modal, Pressable, SectionList, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -17,6 +18,20 @@ export default function History() {
   const deleteByTakenAt = useIntakeStore((state) => state.deleteByTakenAt);
   const updateDose = useIntakeStore((state) => state.updateDose);
   const monthGroups = groupIntakesByMonth(intakes, language);
+
+  // Only the newest month is expanded by default; this holds the months the user flipped from
+  // that default, and is cleared whenever the tab loses focus so it reopens in the default state.
+  const [toggledMonths, setToggledMonths] = useState<Set<string>>(new Set());
+  useFocusEffect(useCallback(() => () => setToggledMonths(new Set()), []));
+
+  const isExpanded = (key: string) => (key === monthGroups[0]?.key) !== toggledMonths.has(key);
+  const toggleMonth = (key: string) =>
+    setToggledMonths((current) => {
+      const next = new Set(current);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
 
   const [editingItem, setEditingItem] = useState<Intake | null>(null);
   const [doseInput, setDoseInput] = useState("");
@@ -61,7 +76,10 @@ export default function History() {
         {t("history.hint")}
       </Text>
       <SectionList
-        sections={monthGroups.map((group) => ({ ...group, data: group.intakes }))}
+        sections={monthGroups.map((group) => ({
+          ...group,
+          data: isExpanded(group.key) ? group.intakes : [],
+        }))}
         keyExtractor={(item) => String(item.takenAt)}
         stickySectionHeadersEnabled
         ItemSeparatorComponent={() => <View className="h-2" />}
@@ -72,14 +90,26 @@ export default function History() {
           </Text>
         }
         renderSectionHeader={({ section }) => (
-          <View className="mb-2 flex-row items-center justify-between bg-white py-1 dark:bg-black">
-            <Text className="text-sm font-bold text-neutral-900 dark:text-white">
-              {section.label}
-            </Text>
+          <Pressable
+            onPress={() => toggleMonth(section.key)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: isExpanded(section.key) }}
+            className="mb-2 flex-row items-center justify-between bg-white py-1 dark:bg-black"
+          >
+            <View className="flex-row items-center gap-1">
+              <Ionicons
+                name={isExpanded(section.key) ? "chevron-down" : "chevron-forward"}
+                size={14}
+                color="#A3A3A3"
+              />
+              <Text className="text-sm font-bold text-neutral-900 dark:text-white">
+                {section.label}
+              </Text>
+            </View>
             <Text className="text-xs font-medium text-neutral-400 dark:text-neutral-500">
               {t("history.sectionSummary", { days: section.totalDays, grams: section.totalGrams })}
             </Text>
-          </View>
+          </Pressable>
         )}
         renderItem={({ item }: { item: Intake }) => (
           <Pressable
