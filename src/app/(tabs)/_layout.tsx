@@ -2,8 +2,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { useColorScheme } from "nativewind";
 
+import { useTranslation } from "@/hooks/use-translation";
+
 export default function TabLayout() {
   const { colorScheme } = useColorScheme();
+  const { t } = useTranslation();
   const isDark = colorScheme === "dark";
 
   return (
@@ -22,7 +25,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          tabBarLabel: "Home",
+          tabBarLabel: t("home.title"),
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "flame" : "flame-outline"}
@@ -35,7 +38,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="history"
         options={{
-          tabBarLabel: "Riwayat",
+          tabBarLabel: t("history.title"),
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "time" : "time-outline"}
@@ -48,7 +51,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="stats"
         options={{
-          tabBarLabel: "Statistik",
+          tabBarLabel: t("stats.title"),
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "stats-chart" : "stats-chart-outline"}
@@ -61,7 +64,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          tabBarLabel: "Settings",
+          tabBarLabel: t("settings.title"),
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons
               name={focused ? "settings" : "settings-outline"}
