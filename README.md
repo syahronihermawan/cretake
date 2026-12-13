@@ -144,8 +144,9 @@ intake/settings stores (80 tests across 8 suites).
 
 ## 🎨 App icon & splash screen
 
-Branding is a neon-lime (`#CCF91C`) powder scoop on black. Every icon asset is derived from the
-master artwork `assets/images/NeonLimePowderScoopIcon.png` (1254×1254): the scoop is cut out of
+Branding is a neon-lime (`#CCF91C`) powder scoop on black. Most icon assets were derived from a
+1254×1254 master artwork (no longer in the tree; recover it from git history with
+`git show 58e32da:assets/images/NeonLimePowderScoopIcon.png > master.png`): the scoop is cut out of
 its background, recolored to a flat lime/white, and re-centered at the size each slot needs.
 
 <details>
@@ -156,7 +157,7 @@ its background, recolored to a flat lime/white, and re-centered at the size each
 | App icon (also iOS) | `assets/images/icon.png` | 1024×1024 | Lime scoop on solid black, no transparency |
 | Android adaptive icon — foreground | `assets/images/android-icon-foreground.png` | 1024×1024 | Transparent; scoop kept inside the center safe circle so launcher masks don't clip the handle. Background is the solid `android.adaptiveIcon.backgroundColor` (`#000000`), no image |
 | Android monochrome icon | `assets/images/android-icon-monochrome.png` | 432×432 | White silhouette on transparency, for Android 13+ themed icons |
-| Notification icon | `assets/images/notification-icon.png` | 96×96 | All-white silhouette on transparency (Android requirement), tinted `#CCF91C` via the `expo-notifications` plugin's `color` |
+| Notification icon | `assets/images/notification-icon.png` | 1254×1254 | All-white silhouette on transparency (Android requirement); the `expo-notifications` plugin downsizes it per screen density and tints it `#CCF91C` via its `color` option |
 | Splash logomark | `assets/images/splash-icon.png` | 1024×1024 | Transparent; shown at `imageWidth: 200` on a `#000000` background |
 | Web favicon | `assets/images/favicon.png` | 48×48 | Lime scoop on black |
 
